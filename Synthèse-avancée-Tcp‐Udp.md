@@ -6,29 +6,25 @@ Transmission Control Protocol (TCP) est l'un des principaux protocoles de la cou
 
 Voici les différents mécanismes mis en œuvre pour le protocole tcp (Source WikiPedia, technique-ingenieur, fastercapital, ionos, schoolmouv.tv, eitca : https://search.brave.com/search?q=TCP+%3A+Les+m%C3%A9canismes+mis+en+%C5%93uvre+pour+garantir+la+fiabilit%C3%A9+de+la+transmission&source=web&conversation=3b645df70022a5aba1ade0&summary=1)
 
-1. **Numéros de séquence** : les numéros de séquence sont utilisés pour ordonner les segments TCP reçus et détecter les données perdues.
+Mécanismes de fiabilité TCP
 
-2. **Sommes de contrôle** : les sommes de contrôle sont utilisées pour détecter les erreurs dans les segments TCP.
+Selon les résultats de recherche, les mécanismes mis en œuvre par le protocole TCP pour garantir la fiabilité de la transmission sont les suivants :
 
-3. **Acquittements** : les acquittements (ACK) sont utilisés pour confirmer la réception des segments TCP par le destinataire.
+1. **Numéros de séquence** : chaque octet de données envoyé via une connexion TCP est attribué un numéro de séquence. Lorsque les données sont reçues par la destination, TCP utilise ces numéros de séquence pour réassembler les données dans le bon ordre. Si des segments sont manquants ou reçus dans le désordre, TCP peut demander la retransmission des segments manquants en fonction des numéros de séquence.
 
-4. **Fenêtre glissante** : la fenêtre glissante est utilisée pour contrôler le flux de données envoyées par l'émetteur et éviter la congestion du réseau.
+2. **Messages d'accusé de réception (ACK)** : lorsque le destinataire reçoit un segment, il envoie un message d'accusé de réception (ACK) à l'expéditeur, confirmant la réception du segment. Si l'expéditeur ne reçoit pas d'ACK dans un certain délai, il suppose que les données ont été perdues ou corrompues pendant la transmission et lance la retransmission des données.
 
-5. **Retransmission** : si un segment TCP est perdu ou corrompu, le destinataire peut demander une retransmission.
+3. **Délais d'attente** : TCP utilise des minuteries pour suivre le temps aller-retour entre l'envoi d'un segment et la réception d'un accusé de réception. Si l'expéditeur ne reçoit pas d'accusé de réception dans le délai prévu, il retransmet les données pour garantir une livraison fiable. La valeur du délai d'attente est ajustée dynamiquement en fonction des conditions du réseau pour optimiser les performances et la fiabilité.
 
-6. **Mécanisme de temporisation** : le mécanisme de temporisation est utilisé pour déterminer le délai avant retransmission d'un segment TCP perdu.
+4. **Fenêtrage** : le fenêtrage est un mécanisme de contrôle de flux dans TCP qui permet de gérer la quantité de données envoyées entre l'expéditeur et le destinataire. TCP utilise une fenêtre glissante pour contrôler le flux de données, permettant à l'expéditeur de transmettre plusieurs segments avant de recevoir un accusé de réception. Ce mécanisme améliore l'efficacité et le débit tout en fournissant également des capacités de récupération d'erreur en permettant à l'expéditeur de retransmettre des segments spécifiques si nécessaire.
 
-7. **RTT (Round-Trip Time) estimation** : l'estimation du temps de parcours aller-retour (RTT) est utilisée pour ajuster le délai avant retransmission.
+5. **Somme de contrôle** : TCP utilise une somme de contrôle pour détecter les erreurs de transmission. La somme de contrôle est calculée à partir de l'en-tête, des données utiles et du pseudo-en-tête d'un segment. Si la somme de contrôle reçue ne correspond pas à la somme de contrôle attendue, le destinataire peut considérer que le segment a été corrompu ou perdu pendant la transmission.
 
-8. **Alpha (α) et Beta (β) coefficients** : les coefficients α et β sont utilisés pour pondérer les échantillons de RTT et calculer la moyenne pour ajuster le délai avant retransmission.
+6. **Retransmission rapide (Fast Retransmit)** : si un segment est perdu ou corrompu, TCP peut utiliser un mécanisme de retransmission rapide pour réduire le temps d'attente avant de retransmettre le segment manquant.
 
-9. **Slow Start** : le démarrage lent (Slow Start) est utilisé pour éviter la congestion du réseau en limitant l'envoi de données initiales.
+7. **Congestion avoidance** : TCP utilise également des mécanismes pour éviter la congestion du réseau, tels que l'algorithme de démarrage lent (slow start) et l'algorithme d'évitement de congestion (congestion avoidance), pour ajuster la vitesse de transmission en fonction des conditions du réseau.
 
-10. **Fast Retransmit** : le retransmit rapide (Fast Retransmit) est utilisé pour réduire le temps d'attente avant retransmission d'un segment TCP perdu.
-
-11. **Fast Recovery** : la récupération rapide (Fast Recovery) est utilisée pour réduire la perte de données en cas de perte de segments TCP.
-
-Ces mécanismes travaillent ensemble pour garantir la transmission fiable des données sur le réseau, en prenant en compte les erreurs, les pertes de segments et la congestion du réseau.
+Ces mécanismes travaillent ensemble pour garantir la fiabilité de la transmission de données via le protocole TCP, en permettant de détecter et de corriger les erreurs, ainsi que de gérer la congestion du réseau.
 
 # TRANSP-2 : Les mécanismes de contrôle de congestion : 
 
