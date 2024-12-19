@@ -63,4 +63,8 @@ Illustre la fragmentation et le réassemblage des données à la couche de trans
 Duplication d'ACK : En effet, on peut voir sur la ligne 870 jusqu'à la ligne 873 la phrase **TCP Dup ACK 861#x ** Les erreurs peuvent indiquer un segment manquant ou un retard dans la réception des données par le destinataire. Suite aux erreurs (ACK en doublon), une retransmission rapide (Fast Retransmit) est déclenchée pour le segment manquant. Dans notre image, c'est le segment = 872669.
 
 
+## Utilisation de chat gpt pour vérification et amélioration de la synthèse : 
+
+https://chatgpt.com/share/67643cf3-32a8-8007-970a-af88735d3502
+
 
